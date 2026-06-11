@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Clínica Santa Fer - Sistema de Control</title>
+</head>
+<body style="font-family: sans-serif; margin: 0; padding: 0; background-color: #eef2f5;">
+
+    <header style="background-color: #2bbd92; color: white; padding: 15px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" style="width: 50px; height: 50px; vertical-align: middle; margin-right: 10px; background-color: white; border-radius: 50%; padding: 3px;">
+            <circle cx="50" cy="50" r="48" fill="#ffffff"/>
+            <g transform="translate(2, 2)">
+                <rect x="42" y="18" width="11" height="56" rx="5.5" fill="#2bbd92" />
+                <rect x="42" y="26" width="26" height="11" rx="5.5" fill="#2bbd92" />
+                <rect x="42" y="44" width="18" height="9" rx="4.5" fill="#2bbd92" />
+                <path d="M 47.5 18 C 22 18, 22 44, 47.5 44" stroke="#00a896" stroke-width="11" stroke-linecap="round" fill="none" />
+                <path d="M 46.5 44 C 72 44, 72 70, 46.5 70" stroke="#00a896" stroke-width="11" stroke-linecap="round" fill="none" />
+                <circle cx="47.5" cy="44" r="3.5" fill="#ffffff" />
+            </g>
+        </svg>
+        <h1 style="display: inline-block; margin: 0; font-size: 22px; vertical-align: middle; letter-spacing: 0.5px;"> Clínica Santa Fer </h1>
+    </header>
+
+    <nav style="background-color: #1a1a1a; padding: 10px; text-align: center;">
+        <button onclick="cambiarPestana('panel-inicio')" style="background-color: #2bbd92; color: white; border: none; padding: 10px 15px; font-weight: bold; cursor: pointer; margin: 0 5px; border-radius: 3px;">Inicio</button>
+        <button onclick="cambiarPestana('panel-doctores')" style="background-color: #2bbd92; color: white; border: none; padding: 10px 15px; font-weight: bold; cursor: pointer; margin: 0 5px; border-radius: 3px;">Doctores</button>
+        <button onclick="cambiarPestana('panel-pacientes')" style="background-color: #2bbd92; color: white; border: none; padding: 10px 15px; font-weight: bold; cursor: pointer; margin: 0 5px; border-radius: 3px;">Pacientes</button>
+        <button onclick="cambiarPestana('panel-citas')" style="background-color: #2bbd92; color: white; border: none; padding: 10px 15px; font-weight: bold; cursor: pointer; margin: 0 5px; border-radius: 3px;">Citas</button>
+        <button onclick="cambiarPestana('panel-insumos')" style="background-color: #2bbd92; color: white; border: none; padding: 10px 15px; font-weight: bold; cursor: pointer; margin: 0 5px; border-radius: 3px;">Insumos</button>
+    </nav>
+
+    <main style="padding: 20px; max-width: 1300px; margin: auto;">
+
+        <div id="panel-inicio" style="display: block; text-align: left; padding: 40px; background: white; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin-top: 10px;">
+            <h2 style="color: #00a896; font-size: 32px; margin-top: 0; font-weight: bold; border-bottom: 2px solid #2bbd92; padding-bottom: 10px;">
+                Bienvenidos a Clínica Santa Fer
+            </h2>
+            <p style="color: #333; font-size: 16px; line-height: 1.6; margin-top: 15px;">
+                En <strong>Clínica Santa Fer</strong> nos dedicamos a ofrecer servicios médicos integrales de alta calidad, orientados a salvaguardar la salud y el bienestar de toda tu familia. Contamos con instalaciones modernas, tecnología de vanguardia y un equipo de profesionales comprometidos con la excelencia médica y el trato humano.
+            </p>
+            
+            <h3 style="color: #00a896; margin-top: 25px;">Nuestros Servicios Principales:</h3>
+            <ul style="color: #444; font-size: 15px; line-height: 1.8; padding-left: 20px;">
+                <li><strong>Consulta General y Especialidades:</strong> Atención médica personalizada en diversas áreas clínicas.</li>
+                <li><strong>Laboratorio Clínico:</strong> Análisis y estudios diagnósticos confiables con entrega oportuna de resultados.</li>
+                <li><strong>Urgencias 24 Horas:</strong> Personal capacitado y equipo disponible en cualquier momento para atender emergencias.</li>
+                <li><strong>Gestión de Insumos:</strong> Control estricto de materiales médicos para garantizar una atención segura y continua.</li>
+            </ul>
+        </div>
+
+        <div id="panel-doctores" style="display: none;">
+            <h2 style="color: #00a896; border-bottom: 2px solid #2bbd92; margin-top: 0; padding-bottom: 5px;">Módulo: Doctores</h2>
+            <div style="display: flex; gap: 20px;">
+                <div style="flex: 1; background: white; padding: 15px; border-radius: 5px; min-width: 260px; max-width: 300px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                    <h3 style="color: #333; margin-top: 0;">Agregar Doctor</h3>
+                    <label style="display:block; margin-top:8px; font-weight:bold; font-size:14px;">ID:</label>
+                    <input type="text" id="doc-id" style="width:90%; padding:5px; margin-top:3px;">
+                    
+                    <label style="display:block; margin-top:8px; font-weight:bold; font-size:14px;">Nombre:</label>
+                    <input type="text" id="doc-nombre" style="width:90%; padding:5px; margin-top:3px;">
+                    
+                    <label style="display:block; margin-top:8px; font-weight:bold; font-size:14px;">Edad:</label>
+                    <input type="number" id="doc-edad" style="width:90%; padding:5px; margin-top:3px;">
+
+                    <label style="display:block; margin-top:8px; font-weight:bold; font-size:14px;">CURP:</label>
+                    <input type="text" id="doc-curp" style="width:90%; padding:5px; margin-top:3px;">
+
+                    <label style="display:block; margin-top:8px; font-weight:bold; font-size:14px;">Especialidad:</label>
+                    <input type="text" id="doc-especialidad" style="width:90%; padding:5px; margin-top:3px;">
+
+                    <label style="display:block; margin-top:8px; font-weight:bold; font-size:14px;">Teléfono:</label>
+                    <input type="text" id="doc-telefono" style="width:90%; padding:5px; margin-top:3px;">
+
+                    <label style="display:block; margin-top:8px; font-weight:bold; font-size:14px;">Dirección:</label>
+                    <input type="text" id="doc-direccion" style="width:90%; padding:5px; margin-top:3px;">
+
+                    <label style="display:block; margin-top:8px; font-weight:bold; font-size:14px;">Turno:</label>
+                    <input type="text" id="doc-turno" style="width:90%; padding:5px; margin-top:3px;">
+
+                    <label style="display:block; margin-top:8px; font-weight:bold; font-size:14px;">Consultorio:</label>
+                    <input type="text" id="doc-consultorio" style="width:90%; padding:5px; margin-top:3px;">
+
+                    <label style="display:block; margin-top:8px; font-weight:bold; font-size:14px;">Disponibilidad:</label>
+                    <input type="text" id="doc-disponibilidad" style="width:90%; padding:5px; margin-top:3px;">
+
+                    <label style="display:block; margin-top:8px; font-weight:bold; font-size:14px;">Sueldo:</label>
+                    <input type="text" id="doc-sueldo" style="width:90%; padding:5px; margin-top:3px;">
+
+                    <label style="display:block; margin-top:8px; font-weight:bold; font-size:14px;">Cédula:</label>
+                    <input type="text" id="doc-cedula" style="width:90%; padding:5px; margin-top:3px;">
+
+                    <div style="margin-top:15px;">
+                        <button onclick="agregarDoctor()" style="background-color:#28a745; color:white; border:none; padding:10px; cursor:pointer; width:100%; font-weight: bold; border-radius:4px;">Guardar Registro</button>
+                    </div>
+                </div>
+                <div style="flex: 2; background: white; padding: 15px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); overflow-x: auto;">
+                    <h3 style="color: #333; margin-top: 0;">Lista de Doctores</h3>
+                    <table border="1" id="tabla-doctores" style="width: 100%; border-collapse: collapse; min-width: 900px; font-size:14px; border-color: #e0e0e0;">
+                        <tr style="background-color: #2bbd92; color: white; text-align: left;">
+                            <th style="padding: 8px;">ID</th>
+                            <th style="padding: 8px;">Nombre</th>
+                            <th style="padding: 8px;">Edad</th>
+                            <th style="padding: 8px;">CURP</th>
+                            <th style="padding: 8px;">Especialidad</th>
+                            <th style="padding: 8px;">Teléfono</th>
+                            <th style="padding: 8px;">Dirección</th>
+                            <th style="padding: 8px;">Turno</th>
+                            <th style="padding: 8px;">Consultorio</th>
+                            <th style="padding: 8px;">Disponibilidad</th>
+                            <th style="padding: 8px;">Sueldo</th>
+                            <th style="padding: 8px;">Cédula</th>
+                            <th style="padding: 8px; text-align: center;">Acción</th>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="panel-pacientes" style="display: none;">
+            <h2 style="color: #00a896; border-bottom: 2px solid #2bbd92; margin-top: 0; padding-bottom: 5px;">Módulo: Pacientes</h2>
+            <div style="display: flex; gap: 20px;">
+                <div style="flex: 1; background: white; padding: 15px; border-radius: 5px; max-width: 300px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                    <h3 style="color: #333; margin-top: 0;">Agregar Paciente</h3>
+                    <label style="display:block; margin-top:10px; font-weight:bold;">ID:</label>
+                    <input type="text" id="pac-id" style="width:90%; padding:6px; margin-top:5px;">
+                    
+                    <label style="display:block; margin-top:10px; font-weight:bold;">Nombre:</label>
+                    <input type="text" id="pac-nombre" style="width:90%; padding:6px; margin-top:5px;">
+                    
+                    <label style="display:block; margin-top:10px; font-weight:bold;">Edad:</label>
+                    <input type="number" id="pac-edad" style="width:90%; padding:6px; margin-top:5px;">
+
+                    <label style="display:block; margin-top:10px; font-weight:bold;">Teléfono:</label>
+                    <input type="text" id="pac-tel" style="width:90%; padding:6px; margin-top:5px;">
+                    
+                    <div style="margin-top:15px;">
+                        <button onclick="agregarPaciente()" style="background-color:#28a745; color:white; border:none; padding:10px; cursor:pointer; width:100%; font-weight: bold; border-radius:4px;">Guardar Registro</button>
+                    </div>
+                </div>
+                <div style="flex: 2; background: white; padding: 15px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); overflow-x: auto;">
+                    <h3 style="color: #333; margin-top: 0;">Lista de Pacientes</h3>
+                    <table border="1" id="tabla-pacientes" style="width: 100%; border-collapse: collapse; border-color: #e0e0e0;">
+                        <tr style="background-color: #2bbd92; color: white; text-align: left;">
+                            <th style="padding: 8px;">ID</th>
+                            <th style="padding: 8px;">Nombre</th>
+                            <th style="padding: 8px;">Edad</th>
+                            <th style="padding: 8px;">Teléfono</th>
+                            <th style="padding: 8px; text-align: center;">Acción</th>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="panel-citas" style="display: none;">
+            <h2 style="color: #00a896; border-bottom: 2px solid #2bbd92; margin-top: 0; padding-bottom: 5px;">Módulo: Citas</h2>
+            <div style="display: flex; gap: 20px;">
+                <div style="flex: 1; background: white; padding: 15px; border-radius: 5px; max-width: 300px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                    <h3 style="color: #333; margin-top: 0;">Agendar Cita</h3>
+                    <label style="display:block; margin-top:10px; font-weight:bold;">ID:</label>
+                    <input type="text" id="cita-id" style="width:90%; padding:6px; margin-top:5px;">
+                    
+                    <label style="display:block; margin-top:10px; font-weight:bold;">Paciente:</label>
+                    <input type="text" id="cita-paciente" style="width:90%; padding:6px; margin-top:5px;">
+                    
+                    <label style="display:block; margin-top:10px; font-weight:bold;">Edad:</label>
+                    <input type="number" id="cita-edad" style="width:90%; padding:6px; margin-top:5px;">
+
+                    <label style="display:block; margin-top:10px; font-weight:bold;">Fecha:</label>
+                    <input type="date" id="cita-fecha" style="width:90%; padding:6px; margin-top:5px;">
+
+                    <label style="display:block; margin-top:10px; font-weight:bold;">Hora:</label>
+                    <input type="time" id="cita-hora" style="width:90%; padding:6px; margin-top:5px;">
+
+                    <label style="display:block; margin-top:10px; font-weight:bold;">Motivo:</label>
+                    <input type="text" id="cita-motivo" style="width:90%; padding:6px; margin-top:5px;">
+                    
+                    <div style="margin-top:15px;">
+                        <button onclick="agregarCita()" style="background-color:#28a745; color:white; border:none; padding:10px; cursor:pointer; width:100%; font-weight: bold; border-radius:4px;">Guardar Registro</button>
+                    </div>
+                </div>
+                <div style="flex: 2; background: white; padding: 15px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); overflow-x: auto;">
+                    <h3 style="color: #333; margin-top: 0;">Agenda Activa</h3>
+                    <table border="1" id="tabla-citas" style="width: 100%; border-collapse: collapse; border-color: #e0e0e0;">
+                        <tr style="background-color: #2bbd92; color: white; text-align: left;">
+                            <th style="padding: 8px;">ID</th>
+                            <th style="padding: 8px;">Paciente</th>
+                            <th style="padding: 8px;">Edad</th>
+                            <th style="padding: 8px;">Fecha</th>
+                            <th style="padding: 8px;">Hora</th>
+                            <th style="padding: 8px;">Motivo</th>
+                            <th style="padding: 8px; text-align: center;">Acción</th>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="panel-insumos" style="display: none;">
+            <h2 style="color: #00a896; border-bottom: 2px solid #2bbd92; margin-top: 0; padding-bottom: 5px;">Módulo: Insumos</h2>
+            <div style="display: flex; gap: 20px;">
+                <div style="flex: 1; background: white; padding: 15px; border-radius: 5px; max-width: 300px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                    <h3 style="color: #333; margin-top: 0;">Inventario de Materiales</h3>
+                    <label style="display:block; margin-top:10px; font-weight:bold;">ID:</label>
+                    <input type="text" id="ins-id" style="width:90%; padding:6px; margin-top:5px;">
+
+                    <label style="display:block; margin-top:10px; font-weight:bold;">Nombre:</label>
+                    <input type="text" id="ins-nombre" style="width:90%; padding:6px; margin-top:5px;">
+                    
+                    <label style="display:block; margin-top:10px; font-weight:bold;">Tipo:</label>
+                    <input type="text" id="ins-tipo" style="width:90%; padding:6px; margin-top:5px;">
+
+                    <label style="display:block; margin-top:10px; font-weight:bold;">Cantidad:</label>
+                    <input type="number" id="ins-cantidad" style="width:90%; padding:6px; margin-top:5px;">
+
+                    <label style="display:block; margin-top:10px; font-weight:bold;">Fecha de Ingreso:</label>
+                    <input type="date" id="ins-fecha" style="width:90%; padding:6px; margin-top:5px;">
+
+                    <label style="display:block; margin-top:10px; font-weight:bold;">Costo por Unidad:</label>
+                    <input type="text" id="ins-costo" style="width:90%; padding:6px; margin-top:5px;">
+
+                    <label style="display:block; margin-top:10px; font-weight:bold;">Ubicación:</label>
+                    <input type="text" id="ins-ubicacion" style="width:90%; padding:6px; margin-top:5px;">
+
+                    <div style="margin-top:15px;">
+                        <button onclick="agregarInsumo()" style="background-color:#28a745; color:white; border:none; padding:10px; cursor:pointer; width:100%; font-weight: bold; border-radius:4px;">Guardar Registro</button>
+                    </div>
+                </div>
+                <div style="flex: 2; background: white; padding: 15px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); overflow-x: auto;">
+                    <h3 style="color: #333; margin-top: 0;">Stock Disponible</h3>
+                    <table border="1" id="tabla-insumos" style="width: 100%; border-collapse: collapse; border-color: #e0e0e0;">
+                        <tr style="background-color: #2bbd92; color: white; text-align: left;">
+                            <th style="padding: 8px;">ID</th>
+                            <th style="padding: 8px;">Nombre</th>
+                            <th style="padding: 8px;">Tipo</th>
+                            <th style="padding: 8px;">Cantidad</th>
+                            <th style="padding: 8px;">Fecha Ingreso</th>
+                            <th style="padding: 8px;">Costo Unidad</th>
+                            <th style="padding: 8px;">Ubicación</th>
+                            <th style="padding: 8px; text-align: center;">Acción</th>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer style="background-color: #111; color: #aaa; padding: 15px; font-size: 13px; text-align: center; margin-top: 30px;">
+        <p style="margin: 5px 0;"><strong>Alumno:</strong> Maria Fernanda Rivera Chavez | <strong>Semestre:</strong> 4to Semestre | <strong>Grupo:</strong> J | <strong>No. Control:</strong> 0886</p>
+    </footer>
+
+    <script>
+        function cambiarPestana(idQueQuieroVer) {
+            var paneles = ['panel-inicio', 'panel-doctores', 'panel-pacientes', 'panel-citas', 'panel-insumos'];
+            paneles.forEach(function(id) {
+                document.getElementById(id).style.display = 'none';
+            });
+            document.getElementById(idQueQuieroVer).style.display = 'block';
+        }
+
+        function agregarDoctor() {
+            var id = document.getElementById('doc-id').value;
+            var nombre = document.getElementById('doc-nombre').value;
+            var edad = document.getElementById('doc-edad').value;
+            var curp = document.getElementById('doc-curp').value;
+            var espec = document.getElementById('doc-especialidad').value;
+            var tel = document.getElementById('doc-telefono').value;
+            var dir = document.getElementById('doc-direccion').value;
+            var turno = document.getElementById('doc-turno').value;
+            var cons = document.getElementById('doc-consultorio').value;
+            var disp = document.getElementById('doc-disponibilidad').value;
+            var sueldo = document.getElementById('doc-sueldo').value;
+            var cedula = document.getElementById('doc-cedula').value;
+            
+            if(id=="" || nombre=="" || edad=="" || curp=="" || espec=="" || tel=="" || dir=="" || turno=="" || cons=="" || disp=="" || sueldo=="" || cedula=="") { 
+                alert("Por favor llena todos los campos del doctor."); 
+                return; 
+            }
+
+            var tabla = document.getElementById('tabla-doctores');
+            var fila = tabla.insertRow(-1);
+            fila.innerHTML = `<td style="padding: 8px;">${id}</td>
+                              <td style="padding: 8px;">${nombre}</td>
+                              <td style="padding: 8px;">${edad}</td>
+                              <td style="padding: 8px;">${curp}</td>
+                              <td style="padding: 8px;">${espec}</td>
+                              <td style="padding: 8px;">${tel}</td>
+                              <td style="padding: 8px;">${dir}</td>
+                              <td style="padding: 8px;">${turno}</td>
+                              <td style="padding: 8px;">${cons}</td>
+                              <td style="padding: 8px;">${disp}</td>
+                              <td style="padding: 8px;">${sueldo}</td>
+                              <td style="padding: 8px;">${cedula}</td>
+                              <td style="text-align:center; padding: 8px;"><button onclick="eliminarFila(this)" style="background-color:#dc3545; color:white; border:none; padding:4px 8px; cursor:pointer; border-radius:3px;">Eliminar</button></td>`;
+            
+            // Limpiar campos
+            document.getElementById('doc-id').value = "";
+            document.getElementById('doc-nombre').value = "";
+            document.getElementById('doc-edad').value = "";
+            document.getElementById('doc-curp').value = "";
+            document.getElementById('doc-especialidad').value = "";
+            document.getElementById('doc-telefono').value = "";
+            document.getElementById('doc-direccion').value = "";
+            document.getElementById('doc-turno').value = "";
+            document.getElementById('doc-consultorio').value = "";
+            document.getElementById('doc-disponibilidad').value = "";
+            document.getElementById('doc-sueldo').value = "";
+            document.getElementById('doc-cedula').value = "";
+        }
+
+        function agregarPaciente() {
+            var id = document.getElementById('pac-id').value;
+            var nombre = document.getElementById('pac-nombre').value;
+            var edad = document.getElementById('pac-edad').value;
+            var tel = document.getElementById('pac-tel').value;
+            
+            if(id == "" || nombre == "" || edad == "" || tel == "") { alert("Por favor llena todos los campos del paciente."); return; }
+
+            var tabla = document.getElementById('tabla-pacientes');
+            var fila = tabla.insertRow(-1);
+            fila.innerHTML = `<td style="padding: 8px;">${id}</td>
+                              <td style="padding: 8px;">${nombre}</td>
+                              <td style="padding: 8px;">${edad}</td>
+                              <td style="padding: 8px;">${tel}</td>
+                              <td style="text-align:center; padding: 8px;"><button onclick="eliminarFila(this)" style="background-color:#dc3545; color:white; border:none; padding:4px 8px; cursor:pointer; border-radius:3px;">Eliminar</button></td>`;
+            
+            // Limpiar campos
+            document.getElementById('pac-id').value = "";
+            document.getElementById('pac-nombre').value = "";
+            document.getElementById('pac-edad').value = "";
+            document.getElementById('pac-tel').value = "";
+        }
+
+        function agregarCita() {
+            var id = document.getElementById('cita-id').value;
+            var paciente = document.getElementById('cita-paciente').value;
+            var edad = document.getElementById('cita-edad').value;
+            var fecha = document.getElementById('cita-fecha').value;
+            var hora = document.getElementById('cita-hora').value;
+            var motivo = document.getElementById('cita-motivo').value;
+            
+            if(id == "" || paciente == "" || edad == "" || fecha == "" || hora == "" || motivo == "") { alert("Por favor llena todos los campos de la cita."); return; }
+
+            var tabla = document.getElementById('tabla-citas');
+            var fila = tabla.insertRow(-1);
+            fila.innerHTML = `<td style="padding: 8px;">${id}</td>
+                              <td style="padding: 8px;">${paciente}</td>
+                              <td style="padding: 8px;">${edad}</td>
+                              <td style="padding: 8px;">${fecha}</td>
+                              <td style="padding: 8px;">${hora}</td>
+                              <td style="padding: 8px;">${motivo}</td>
+                              <td style="text-align:center; padding: 8px;"><button onclick="eliminarFila(this)" style="background-color:#dc3545; color:white; border:none; padding:4px 8px; cursor:pointer; border-radius:3px;">Eliminar</button></td>`;
+            
+            // Limpiar campos
+            document.getElementById('cita-id').value = "";
+            document.getElementById('cita-paciente').value = "";
+            document.getElementById('cita-edad').value = "";
+            document.getElementById('cita-fecha').value = "";
+            document.getElementById('cita-hora').value = "";
+            document.getElementById('cita-motivo').value = "";
+        }
+
+        function agregarInsumo() {
+            var id = document.getElementById('ins-id').value;
+            var nombre = document.getElementById('ins-nombre').value;
+            var tipo = document.getElementById('ins-tipo').value;
+            var cant = document.getElementById('ins-cantidad').value;
+            var fecha = document.getElementById('ins-fecha').value;
+            var costo = document.getElementById('ins-costo').value;
+            var ubi = document.getElementById('ins-ubicacion').value;
+            
+            if(id == "" || nombre == "" || tipo == "" || cant == "" || fecha == "" || costo == "" || ubi == "") { alert("Por favor llena todos los campos del insumo."); return; }
+
+            var tabla = document.getElementById('tabla-insumos');
+            var fila = tabla.insertRow(-1);
+            fila.innerHTML = `<td style="padding: 8px;">${id}</td>
+                              <td style="padding: 8px;">${nombre}</td>
+                              <td style="padding: 8px;">${tipo}</td>
+                              <td style="padding: 8px;">${cant}</td>
+                              <td style="padding: 8px;">${fecha}</td>
+                              <td style="padding: 8px;">${costo}</td>
+                              <td style="padding: 8px;">${ubi}</td>
+                              <td style="text-align:center; padding: 8px;"><button onclick="eliminarFila(this)" style="background-color:#dc3545; color:white; border:none; padding:4px 8px; cursor:pointer; border-radius:3px;">Eliminar</button></td>`;
+            
+            // Limpiar campos
+            document.getElementById('ins-id').value = "";
+            document.getElementById('ins-nombre').value = "";
+            document.getElementById('ins-tipo').value = "";
+            document.getElementById('ins-cantidad').value = "";
+            document.getElementById('ins-fecha').value = "";
+            document.getElementById('ins-costo').value = "";
+            document.getElementById('ins-ubicacion').value = "";
+        }
+
+        function eliminarFila(boton) {
+            var fila = boton.parentNode.parentNode;
+            fila.parentNode.removeChild(fila);
+        }
+    </script>
+
+</body>
+</html>
